@@ -1,0 +1,23 @@
+{
+  "name": "pc-expiry-tracker",
+  "version": "1.0.0",
+  "private": true,
+  "description": "保质期提醒系统 - Expiry Tracker",
+  "scripts": {
+    "dev": "concurrently \"npm run dev:client\" \"npm run dev:server\"",
+    "dev:client": "npm -w client run dev",
+    "dev:server": "npm -w server run dev",
+    "build": "npm -w client run build && npm -w server run build",
+    "install:all": "npm install",
+    "db:push": "npm -w server run db:push",
+    "db:generate": "npm -w server run db:generate",
+    "db:studio": "npm -w server run db:studio"
+  },
+  "workspaces": [
+    "client",
+    "server"
+  ],
+  "devDependencies": {
+    "concurrently": "^8.2.2"
+  }
+}

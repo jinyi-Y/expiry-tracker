@@ -1,0 +1,53 @@
+:root {
+  /* 主题色 */
+  --color-primary: #4CAF50;
+  --color-primary-light: #81C784;
+  --color-primary-dark: #388E3C;
+
+  /* 过期状态色 */
+  --color-expired: #9E9E9E;
+  --color-critical: #F44336;
+  --color-warning: #FF9800;
+  --color-caution: #FFC107;
+  --color-safe: #4CAF50;
+
+  /* 背景 */
+  --bg-page: #f5f5f5;
+  --bg-card: #ffffff;
+  --bg-navbar: #ffffff;
+
+  /* 文字 */
+  --text-primary: #212121;
+  --text-secondary: #757575;
+  --text-hint: #9E9E9E;
+
+  /* 边框 */
+  --border-color: #e0e0e0;
+
+  /* 圆角 */
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-lg: 16px;
+
+  /* 阴影 */
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.08);
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.16);
+
+  /* 间距 */
+  --gap-xs: 6px;
+  --gap-sm: 10px;
+  --gap-md: 16px;
+  --gap-lg: 24px;
+}
+
+html.dark {
+  --bg-page: #121212;
+  --bg-card: #1e1e1e;
+  --bg-navbar: #1a1a1a;
+  --text-primary: #e0e0e0;
+  --text-secondary: #9e9e9e;
+  --text-hint: #616161;
+  --border-color: #333333;
+  --shadow-card: 0 2px 8px rgba(0, 0, 0, 0.3);
+  --shadow-float: 0 4px 16px rgba(0, 0, 0, 0.5);
+}

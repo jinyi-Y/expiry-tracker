@@ -1,0 +1,31 @@
+{
+  "permissions": {
+    "allow": [
+      "PowerShell(Get-ChildItem -Recurse -Depth 2 -Force c:\\\\vue项目\\\\保质期提醒\\\\pc-expiry-tracker | Where-Object { $_.Name -ne 'node_modules' -and $_.Name -ne '.git' } | Select-Object @{Name='Path';Expression={$_.FullName.Substring\\(\\(Get-Item c:\\\\vue项目\\\\保质期提醒\\\\pc-expiry-tracker\\).FullName.Length + 1\\)}}, @{Name='Type';Expression={if \\($_.PSIsContainer\\) {'DIR'} else {'FILE'}}} | Sort-Object Path)",
+      "PowerShell(Get-ChildItem -Recurse -Depth 1 c:\\\\vue项目\\\\保质期提醒\\\\pc-expiry-tracker | Where-Object { $_.Name -ne 'node_modules' -and $_.Name -ne '.git' } | Select-Object @{Name='Path';Expression={$_.FullName.Substring\\(\\(Get-Item c:\\\\vue项目\\\\保质期提醒\\\\pc-expiry-tracker\\).FullName.Length + 1\\)}}, @{Name='Type';Expression={if \\($_.PSIsContainer\\) {'DIR'} else {'FILE'}}} | Sort-Object Path)",
+      "PowerShell(openspec --version 2>&1)",
+      "PowerShell(openspec init --yes 2>&1)",
+      "PowerShell(openspec init 2>&1)",
+      "PowerShell(openspec new change \"implement-core-features\" 2>&1)",
+      "PowerShell(openspec status --change \"implement-core-features\" --json 2>&1)",
+      "PowerShell(openspec instructions proposal --change \"implement-core-features\" --json 2>&1)",
+      "PowerShell(openspec instructions design --change \"implement-core-features\" --json 2>&1)",
+      "PowerShell(openspec instructions specs --change \"implement-core-features\" --json 2>&1)",
+      "PowerShell(openspec instructions tasks --change \"implement-core-features\" --json 2>&1)",
+      "PowerShell(openspec status --change \"implement-core-features\" 2>&1)",
+      "PowerShell(openspec instructions apply --change \"implement-core-features\" --json 2>&1)",
+      "PowerShell(New-Item -ItemType Directory -Force -Path \"server\\\\src\\\\lib\" 2>&1)",
+      "PowerShell($r = Invoke-WebRequest -Uri \"http://localhost:3000/api/products?pageSize=3\" -UseBasicParsing; $d = $r.Content | ConvertFrom-Json; Write-Host \"total=$\\($d.total\\) pageSize=$\\($d.pageSize\\) productsCount=$\\($d.data.Count\\) expired=$\\($d.statistics.expiryFilterCounts.expired\\) critical=$\\($d.statistics.expiryFilterCounts.critical\\)\"; $d.data | ForEach-Object { Write-Host \"  - $\\($_.name\\) | $\\($_.expiryDate\\) | $\\($_.category\\)\" })",
+      "PowerShell($h = Invoke-WebRequest -Uri \"http://localhost:3000/api/health\" -UseBasicParsing; Write-Host \"health: $\\($h.Content\\)\"; $c = Invoke-WebRequest -Uri \"http://localhost:3000/api/categories\" -UseBasicParsing; $cd = $c.Content | ConvertFrom-Json; Write-Host \"categories count: $\\($cd.data.Count\\)\")",
+      "PowerShell(Start-Sleep -Seconds 3; try { $r = Invoke-WebRequest -Uri \"http://localhost:3000/api/categories\" -UseBasicParsing; $r.Content } catch { $_.Exception.Response.StatusCode.value__; try { $sr = [System.IO.StreamReader]::new\\($_.Exception.Response.GetResponseStream\\(\\)\\); $sr.ReadToEnd\\(\\) } catch { \"cannot read\" } })",
+      "PowerShell(Start-Sleep -Seconds 2; Write-Host \"=== 分类 ===\"; $c = Invoke-RestMethod -Uri \"http://localhost:3000/api/categories\"; Write-Host \"count: $\\($c.data.Count\\)\"; $c.data | Select-Object -First 3 | ForEach-Object { Write-Host \"  $\\($_.name\\) \\($\\($_.color\\)\\)\" }; Write-Host \"=== 商品列表 ===\"; $p = Invoke-RestMethod -Uri \"http://localhost:3000/api/products?pageSize=3\"; Write-Host \"total: $\\($p.total\\) pageSize: $\\($p.pageSize\\)\"; $p.data | ForEach-Object { Write-Host \"  $\\($_.name\\) | $\\($_.expiryDate\\) | $\\($_.category\\)\" }; Write-Host \"=== 统计 ===\"; Write-Host \"expired: $\\($p.statistics.expiryFilterCounts.expired\\) critical: $\\($p.statistics.expiryFilterCounts.critical\\) warning: $\\($p.statistics.expiryFilterCounts.warning\\)\")",
+      "PowerShell($archiveDir = \"c:\\\\vue项目\\\\保质期提醒\\\\pc-expiry-tracker\\\\openspec\\\\changes\\\\archive\"; New-Item -ItemType Directory -Force -Path $archiveDir | Out-Null; $target = \"$archiveDir\\\\2026-06-27-implement-core-features\"; if \\(Test-Path $target\\) { Write-Host \"ERROR: target exists\" } else { Move-Item \"c:\\\\vue项目\\\\保质期提醒\\\\pc-expiry-tracker\\\\openspec\\\\changes\\\\implement-core-features\" $target; Write-Host \"Archived to: $target\" })",
+      "Bash(git -C 'c:/vue项目/保质期提醒/pc-expiry-tracker' rev-parse --show-toplevel)",
+      "Bash(cat \"$\\(git -C 'c:/vue项目/保质期提醒/pc-expiry-tracker' rev-parse --show-toplevel 2>/dev/null\\)/.superpowers/sdd/progress.md\")",
+      "Bash(git init *)",
+      "Bash(git add *)",
+      "Bash(git commit *)",
+      "Bash(git config *)"
+    ]
+  }
+}

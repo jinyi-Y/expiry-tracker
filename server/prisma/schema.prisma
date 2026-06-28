@@ -1,0 +1,45 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "mysql"
+  url      = env("DATABASE_URL")
+}
+
+/// 商品表
+model Product {
+  id             BigInt   @id @default(autoincrement())
+  name           String   @db.VarChar(50)
+  category       String   @default("") @db.VarChar(50)
+  productionDate DateTime @map("production_date") @db.Date
+  expiryDate     DateTime @map("expiry_date") @db.Date
+  shelfLifeDays  Int      @map("shelf_life_days")
+  reminderDays   String   @default("30,7,3,1") @map("reminder_days") @db.VarChar(50)
+  notes          String   @db.Text
+  createdAt      DateTime @default(now()) @map("created_at")
+  updatedAt      DateTime @updatedAt @map("updated_at")
+
+  @@map("products")
+}
+
+/// 偏好设置表
+model Preference {
+  keyName   String   @map("key_name") @db.VarChar(50)
+  keyValue  String   @map("key_value") @db.Text
+  updatedAt DateTime @default(now()) @updatedAt @map("updated_at")
+
+  @@id([keyName])
+  @@map("preferences")
+}
+
+/// 分类表
+model Category {
+  id        BigInt   @id @default(autoincrement())
+  name      String   @unique @db.VarChar(50)
+  color     String   @default("#4CAF50") @db.VarChar(7)
+  createdAt DateTime @default(now()) @map("created_at")
+  updatedAt DateTime @updatedAt @map("updated_at")
+
+  @@map("categories")
+}
