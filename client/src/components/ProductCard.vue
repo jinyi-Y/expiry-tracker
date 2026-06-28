@@ -28,10 +28,10 @@
       <!-- 剩余天数 + 状态文字 -->
       <div class="product-card__days-row">
         <span class="product-card__days" :style="{ color: statusColor }">
-          {{ remainingDays <= 0 ? '已过期' : remainingDays }}
+          {{ isExpired ? '已过期' : remainingDays }}
         </span>
         <span class="product-card__days-unit" :style="{ color: statusColor }">
-          {{ remainingDays <= 0 ? '' : '天' }}
+          {{ isExpired ? '' : '天' }}
         </span>
         <span class="product-card__status-text" :style="{ color: statusColor }">
           {{ statusLabel }}
