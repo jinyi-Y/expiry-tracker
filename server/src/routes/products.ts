@@ -78,20 +78,17 @@ productRouter.get('/', async (req: Request, res: Response) => {
     const sortField = allowedSorts.includes(sort) ? sort : 'expiryDate'
     const sortOrder = order === 'desc' ? 'desc' : 'asc'
 
-    // 基础筛选条件（不含状态，供统计复用）
-    const baseWhere: any = {}
+    // 统计筛选条件（仅搜索，供 UI 标签数量展示，不受分类/状态筛选影响）
+    const statsWhere: any = {}
     if (search) {
-      baseWhere.OR = [
+      statsWhere.OR = [
         { name: { contains: search } },
         { notes: { contains: search } },
       ]
     }
-    if (category) {
-      baseWhere.category = category
-    }
 
-    // 合并条件的辅助函数
-    const withBase = (extra: any) => ({ ...baseWhere, ...extra })
+    // 统计条件合并
+    const withStats = (extra: any) => ({ ...statsWhere, ...extra })
 
     // 并行查询：数据 + 总数 + 各状态统计
     const [products, total, categoryCountsResult, ...statusCounts] = await Promise.all([
@@ -105,20 +102,21 @@ productRouter.get('/', async (req: Request, res: Response) => {
       // 所有分类的商品计数
       prisma.product.groupBy({
         by: ['category'],
+        where: statsWhere,
         _count: { id: true },
         orderBy: { category: 'asc' },
       }),
       // expired
-      prisma.product.count({ where: withBase({ expiryDate: { lt: now } }) }),
+      prisma.product.count({ where: withStats({ expiryDate: { lt: now } }) }),
       // critical
       prisma.product.count({
-        where: withBase({
+        where: withStats({
           expiryDate: { gte: now, lte: dayjs().add(3, 'day').toDate() },
         }),
       }),
       // warning
       prisma.product.count({
-        where: withBase({
+        where: withStats({
           expiryDate: {
             gt: dayjs().add(3, 'day').toDate(),
             lte: dayjs().add(7, 'day').toDate(),
@@ -127,7 +125,7 @@ productRouter.get('/', async (req: Request, res: Response) => {
       }),
       // caution
       prisma.product.count({
-        where: withBase({
+        where: withStats({
           expiryDate: {
             gt: dayjs().add(7, 'day').toDate(),
             lte: dayjs().add(30, 'day').toDate(),
@@ -136,7 +134,7 @@ productRouter.get('/', async (req: Request, res: Response) => {
       }),
       // safe
       prisma.product.count({
-        where: withBase({ expiryDate: { gt: dayjs().add(30, 'day').toDate() } }),
+        where: withStats({ expiryDate: { gt: dayjs().add(30, 'day').toDate() } }),
       }),
     ])
 
@@ -148,6 +146,7 @@ productRouter.get('/', async (req: Request, res: Response) => {
     }
 
     const [expiredCount, criticalCount, warningCount, cautionCount, safeCount] = statusCounts as number[]
+    const totalCount = expiredCount + criticalCount + warningCount + cautionCount + safeCount
 
     res.json({
       success: true,
@@ -157,10 +156,10 @@ productRouter.get('/', async (req: Request, res: Response) => {
       pageSize: size,
       totalPages: Math.ceil(total / size),
       statistics: {
-        totalCount: total,
+        totalCount,
         categoryCounts,
         expiryFilterCounts: {
-          all: expiredCount + criticalCount + warningCount + cautionCount + safeCount,
+          all: totalCount,
           expired: expiredCount,
           critical: criticalCount,
           warning: warningCount,
