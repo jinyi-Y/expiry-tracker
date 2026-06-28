@@ -78,7 +78,7 @@ productRouter.get('/', async (req: Request, res: Response) => {
     const sortField = allowedSorts.includes(sort) ? sort : 'expiryDate'
     const sortOrder = order === 'desc' ? 'desc' : 'asc'
 
-    // 统计筛选条件（仅搜索，供 UI 标签数量展示，不受分类/状态筛选影响）
+    // 分类标签数量条件（仅搜索，不受分类/状态筛选影响）
     const statsWhere: any = {}
     if (search) {
       statsWhere.OR = [
@@ -87,8 +87,15 @@ productRouter.get('/', async (req: Request, res: Response) => {
       ]
     }
 
-    // 统计条件合并
+    // 状态下拉数量条件（搜索 + 分类，供状态下拉联动分类筛选）
+    const statusWhere: any = { ...statsWhere }
+    if (category) {
+      statusWhere.category = category
+    }
+
+    // 分类标签用 statsWhere（仅搜索），状态下拉用 statusWhere（搜索 + 分类）
     const withStats = (extra: any) => ({ ...statsWhere, ...extra })
+    const withStatus = (extra: any) => ({ ...statusWhere, ...extra })
 
     // 并行查询：数据 + 总数 + 各状态统计
     const [products, total, categoryCountsResult, ...statusCounts] = await Promise.all([
@@ -107,16 +114,16 @@ productRouter.get('/', async (req: Request, res: Response) => {
         orderBy: { category: 'asc' },
       }),
       // expired
-      prisma.product.count({ where: withStats({ expiryDate: { lt: now } }) }),
+      prisma.product.count({ where: withStatus({ expiryDate: { lt: now } }) }),
       // critical
       prisma.product.count({
-        where: withStats({
+        where: withStatus({
           expiryDate: { gte: now, lte: dayjs().add(3, 'day').toDate() },
         }),
       }),
       // warning
       prisma.product.count({
-        where: withStats({
+        where: withStatus({
           expiryDate: {
             gt: dayjs().add(3, 'day').toDate(),
             lte: dayjs().add(7, 'day').toDate(),
@@ -125,7 +132,7 @@ productRouter.get('/', async (req: Request, res: Response) => {
       }),
       // caution
       prisma.product.count({
-        where: withStats({
+        where: withStatus({
           expiryDate: {
             gt: dayjs().add(7, 'day').toDate(),
             lte: dayjs().add(30, 'day').toDate(),
@@ -134,7 +141,7 @@ productRouter.get('/', async (req: Request, res: Response) => {
       }),
       // safe
       prisma.product.count({
-        where: withStats({ expiryDate: { gt: dayjs().add(30, 'day').toDate() } }),
+        where: withStatus({ expiryDate: { gt: dayjs().add(30, 'day').toDate() } }),
       }),
     ])
 
